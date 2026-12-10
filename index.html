@@ -8,7 +8,8 @@
   <meta name="darkreader-lock" />
   <title>VITÓRIA — Designer Gráfica</title>
   <meta name="description" content="Vitória, designer gráfica. Branding, identidade visual, social media, editorial e embalagens. Identidades que contam histórias." />
-  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png" />
+  <link rel="icon" type="image/svg+xml" sizes="any" href="assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
@@ -48,9 +49,8 @@
 
   <!-- ===== Header ===== -->
   <header class="header">
-    <a href="#hero" class="header__brand" data-scroll-to data-cursor-hover>
-      <img src="assets/monograma.png" alt="" class="logo-img" />
-      <span>Vitória</span>
+    <a href="#hero" class="header__brand" aria-label="Vitória — voltar ao início" data-scroll-to data-cursor-hover>
+      <img class="logo-img" src="assets/identidade-visual/vitoria-monograma-oficial.png" width="440" height="440" alt="" />
     </a>
     <nav class="header__nav" aria-label="Principal">
       <a href="#sobre" class="roll" data-scroll-to>Sobre</a>
@@ -58,20 +58,70 @@
       <a href="#projetos" class="roll" data-scroll-to>Projetos</a>
       <a href="#contato" class="roll" data-scroll-to>Contato</a>
     </nav>
+    <details class="header__menu">
+      <summary class="label">Menu</summary>
+      <nav aria-label="Principal no celular">
+        <a href="#sobre" data-scroll-to>Sobre</a>
+        <a href="#servicos" data-scroll-to>Serviços</a>
+        <a href="#projetos" data-scroll-to>Projetos</a>
+        <a href="#contato" data-scroll-to>Contato</a>
+      </nav>
+    </details>
   </header>
 
   <main>
     <!-- ===== 2. Hero ===== -->
-    <section class="hero" id="hero" data-bg="#E4E0CE" data-fg="#4F4728">
+    <section class="hero" id="hero" data-bg="#E4E1CE" data-fg="#504728">
       <div class="hero__top label">
-        <span>[ portfólio — 2026 ]</span>
         <span>Brasil · atendo de qualquer lugar</span>
       </div>
 
-      <h1 class="hero__title" aria-label="Vitória">
-        <span class="char-wrap"><span class="char char--mono"><img src="assets/monograma.png" alt="" /></span></span><span class="char-wrap"><span class="char">I</span></span><span class="char-wrap"><span class="char">T</span></span><span class="char-wrap"><span class="char">Ó</span></span><span class="char-wrap"><span class="char">R</span></span><span class="char-wrap"><span class="char">I</span></span><span class="char-wrap"><span class="char">A</span></span>
+      <h1 class="hero__title" aria-label="Vitória — designer gráfica">
+        <svg class="hero__wordmark" viewBox="0 0 920 185" width="920" height="185" aria-hidden="true" focusable="false">
+          <defs>
+            <path id="hero-wordmark-art" d="M 374.377 18.262 C 372.245 20.606, 368.861 24.544, 366.858 27.012 C 364.855 29.481, 360.918 34.293, 358.108 37.706 C 355.299 41.120, 353 44.157, 353 44.456 C 353 45.986, 356.012 44.381, 364.653 38.250 C 369.885 34.538, 375.160 30.825, 376.375 30 C 382.966 25.524, 387 21.501, 387 19.404 C 387 16.328, 384.439 14, 381.056 14 C 379.032 14, 377.178 15.183, 374.377 18.262
+              M 101.845 50.428 C 93.576 53.599, 90 57.810, 90 64.379 C 90 68.749, 92.195 71, 96.456 71 C 100.067 71, 102.345 68.560, 103.595 63.354 C 104.547 59.391, 107.002 54.733, 108.904 53.282 C 111.113 51.596, 115.531 51.706, 119.069 53.536 C 120.703 54.381, 123.381 56.923, 125.020 59.186 C 129.831 65.827, 129.305 70.651, 121.549 91.022 C 110.790 119.284, 107.684 127.001, 107.079 126.978 C 106.760 126.966, 105.825 125.504, 105 123.728 C 103.183 119.818, 95.869 115.578, 88 113.874 C 84.975 113.219, 82.076 112.308, 81.558 111.850 C 80.488 110.903, 80.075 109.889, 69.622 82.605 C 65.430 71.662, 62 61.650, 62 60.355 C 62 57.273, 65.348 54, 68.500 54 C 69.875 54, 71 53.550, 71 53 C 71 52.362, 62.629 52, 47.886 52 C 25.887 52, 24.583 52.107, 20.837 54.212 C 13.251 58.475, 9.978 68.012, 11.995 79.973 C 14.787 96.522, 26.453 105.189, 53.153 110.547 L 66.806 113.287 71.930 127.001 C 74.748 134.544, 79.480 146.967, 82.446 154.608 C 87.577 167.829, 87.980 168.515, 90.790 168.804 C 93.669 169.100, 93.843 168.852, 97.793 158.804 C 100.021 153.137, 105.274 139.500, 109.466 128.500 C 113.658 117.500, 118.412 105.125, 120.030 101 C 129.876 75.896, 130.349 74.428, 130.408 68.812 C 130.457 64.056, 129.977 62.428, 127.474 58.867 C 125.774 56.448, 122.531 53.605, 119.963 52.284 C 114.266 49.352, 106.678 48.575, 101.845 50.428
+              M 606.187 52.689 C 605.665 53.685, 604.088 57.650, 602.682 61.500 C 601.277 65.350, 596.918 76.825, 592.996 87 C 589.075 97.175, 584.825 108.425, 583.553 112 C 582.280 115.575, 580.747 119.625, 580.145 121 C 575.772 130.989, 562.979 166.577, 563.293 167.881 C 563.794 169.972, 565.979 165.036, 574.305 143 C 577.942 133.375, 582.995 120.100, 585.534 113.500 C 588.074 106.900, 592.610 94.994, 595.616 87.043 C 598.622 79.091, 601.233 72.434, 601.418 72.249 C 601.603 72.064, 603.549 76.545, 605.742 82.206 C 614.898 105.837, 622.505 125.773, 630.274 146.500 L 638.521 168.500 645.760 168.794 C 650.553 168.988, 653 168.714, 653 167.984 C 653 166.861, 646.652 149.795, 627.527 99.500 C 621.672 84.100, 615.195 67.029, 613.136 61.565 C 611.076 56.101, 608.884 51.461, 608.263 51.254 C 607.643 51.048, 606.708 51.693, 606.187 52.689
+              M 162.766 110.545 L 163.032 169.091 169.766 168.795 L 176.500 168.500 176.758 110.250 L 177.016 52 169.758 52 L 162.500 52 162.766 110.545
+              M 194 53 C 194 53.636, 201.833 54, 215.500 54 L 237 54 237 111.500 L 237 169 243.992 169 L 250.984 169 251.242 111.750 L 251.500 54.500 272.750 54.230 C 285.779 54.065, 294 53.581, 294 52.980 C 294 52.353, 275.990 52, 244 52 C 211.333 52, 194 52.347, 194 53
+              M 332.176 53.070 C 326.110 54.264, 317.490 58.390, 311.303 63.061 C 304.047 68.539, 296.674 78.656, 292.866 88.358 C 290.060 95.509, 289.619 97.960, 289.239 108.500 C 288.728 122.693, 290.251 130.654, 295.610 141.795 C 301.968 155.014, 315.680 165.874, 329.799 168.874 C 337.245 170.456, 351.527 170.274, 358.297 168.511 C 367.163 166.201, 375.411 161.535, 381.739 155.247 C 384.920 152.086, 388.761 147.179, 390.274 144.343 C 395.384 134.759, 397.223 127.399, 397.744 114.445 C 398.155 104.230, 397.903 101.205, 396.097 94.622 C 393.525 85.245, 391.088 80.286, 385.445 72.938 C 373.037 56.784, 352.406 49.089, 332.176 53.070
+              M 419.015 109.182 C 419.024 140.707, 419.402 167.086, 419.856 167.802 C 420.430 168.706, 422.640 169.011, 427.091 168.802 L 433.500 168.500 434 138 L 434.500 107.500 442.500 107.176 C 457.624 106.563, 465.491 110.151, 470.008 119.721 C 471.733 123.376, 472.469 127.417, 473.135 136.905 C 473.614 143.728, 474.454 150.973, 475.001 153.004 C 477.528 162.387, 485.391 168.442, 495.069 168.458 C 498.710 168.464, 501.567 167.858, 503.319 166.710 C 506.326 164.740, 507.037 162.331, 504.250 163.555 C 503.288 163.978, 500.916 164.513, 498.980 164.745 C 496.391 165.055, 494.995 164.652, 493.700 163.221 C 491.432 160.715, 490.013 151.907, 490.006 140.288 C 490.001 133.318, 489.476 129.675, 487.849 125.325 C 485.178 118.188, 478.053 110.922, 471.280 108.429 C 468.651 107.461, 466.142 106.363, 465.704 105.988 C 465.266 105.614, 466.867 104.559, 469.262 103.644 C 474.704 101.566, 481.644 94.995, 484.093 89.602 C 486.234 84.888, 486.557 76.590, 484.824 70.807 C 483.154 65.234, 476.885 58.582, 470.214 55.306 C 464.535 52.517, 464.359 52.498, 441.750 52.182 L 419 51.865 419.015 109.182
+              M 524.017 108.014 C 523.990 138.822, 524.255 165.166, 524.604 166.557 C 525.213 168.984, 525.505 169.074, 531.869 168.793 L 538.500 168.500 538.758 110.250 L 539.016 52 531.540 52 L 524.064 52 524.017 108.014
+              M 22.389 55.905 C 20.677 56.948, 18.202 59.309, 16.889 61.151 C 14.945 63.876, 14.435 66.011, 14.153 72.607 C 13.849 79.728, 14.130 81.399, 16.463 86.331 C 19.451 92.646, 24.930 97.845, 32.470 101.519 C 38.403 104.411, 50.410 107.608, 58.977 108.577 L 65.076 109.267 63.162 104.383 C 62.110 101.698, 59.647 95.211, 57.690 89.968 C 47.726 63.283, 45.271 58.791, 38.800 55.411 C 34.858 53.352, 26.145 53.614, 22.389 55.905
+              M 434 79 L 434 104 444.162 104 C 453.226 104, 454.790 103.727, 458.636 101.473 C 463.266 98.760, 467.312 92.846, 468.538 87 C 469.718 81.378, 469.240 72.237, 467.491 66.972 C 465.599 61.277, 460.797 56.593, 455.277 55.060 C 453.200 54.483, 447.563 54.009, 442.750 54.006 L 434 54 434 79
+              M 345.230 57.502 C 337.860 59.554, 335.076 61.164, 328.490 67.183 C 319.012 75.845, 312.592 85.635, 306.412 100.851 C 299.624 117.561, 298.294 134.520, 302.922 145.319 C 305.868 152.191, 312.934 159.236, 320.266 162.611 C 325.472 165.007, 327.819 165.482, 334.500 165.489 C 341.110 165.497, 343.499 165.030, 348.253 162.803 C 355.111 159.590, 363.743 151.710, 369.221 143.662 C 381.033 126.307, 388.679 100.320, 386.169 86.066 C 384.766 78.102, 379.959 68.976, 374.873 64.624 C 366.948 57.840, 354.639 54.883, 345.230 57.502
+              M 740 88.644 C 736.096 90.170, 734.733 95.590, 737.545 98.402 C 738.395 99.252, 740.982 100.453, 743.295 101.071 C 747.624 102.229, 750 103.639, 750 105.051 C 750 106.824, 746.695 109, 744.001 109 C 742.146 109, 740.456 108.124, 739.179 106.500 C 738.097 105.125, 736.714 104, 736.106 104 C 734.179 104, 734.909 107, 737.455 109.545 C 739.309 111.400, 740.973 112, 744.266 112 C 749.530 112, 753 109.265, 753 105.116 C 753 101.471, 750.638 99.436, 744.665 97.935 C 742.005 97.267, 739.593 96.102, 739.303 95.347 C 737.782 91.385, 745.892 89.253, 748.232 93 C 749.638 95.252, 752 95.685, 752 93.691 C 752 90.991, 749.334 88.858, 745.465 88.462 C 743.284 88.239, 740.825 88.321, 740 88.644
+              M 790.476 89.396 C 788.812 90.121, 786.900 91.924, 786.226 93.404 C 784.580 97.016, 784.676 103.472, 786.425 106.855 C 788.984 111.804, 795.794 113.367, 802.532 110.551 C 805.769 109.199, 806 108.799, 806 104.551 L 806 100 800.917 100 C 797.292 100, 795.954 100.359, 796.254 101.250 C 796.486 101.938, 797.639 102.513, 798.817 102.529 C 803.387 102.590, 804.068 107.211, 799.681 108.388 C 795.508 109.507, 792.894 108.985, 790.455 106.545 C 788.648 104.739, 788 103.010, 788 100 C 788 96.990, 788.648 95.261, 790.455 93.455 C 793.696 90.213, 797.655 90.295, 801.185 93.677 C 804.312 96.674, 805.544 96.305, 804.626 92.646 C 804.233 91.078, 802.879 89.805, 800.857 89.100 C 796.803 87.687, 794.230 87.760, 790.476 89.396
+              M 672.217 100.250 L 672.500 111.500 676.500 111.829 C 682.571 112.329, 687.734 110.414, 689.494 107.011 C 692.405 101.383, 690.629 91.223, 686.455 89.621 C 685.565 89.280, 681.933 89, 678.385 89 L 671.934 89 672.217 100.250
+              M 705.217 100.250 L 705.500 111.500 713.417 111.500 C 718.695 111.500, 721.467 111.099, 721.734 110.297 C 722.014 109.457, 720.083 109.005, 715.318 108.797 L 708.500 108.500 708.193 104.799 L 707.885 101.098 713.953 100.799 C 717.290 100.635, 720.020 100.050, 720.020 99.500 C 720.020 98.950, 717.289 98.365, 713.950 98.201 L 707.881 97.901 708.190 94.701 L 708.500 91.500 715.250 91.204 C 718.962 91.042, 722 90.479, 722 89.954 C 722 89.423, 718.217 89, 713.467 89 L 704.934 89 705.217 100.250
+              M 767 99.868 C 767 106.870, 767.405 111.132, 768.112 111.569 C 770.258 112.896, 771.026 109.408, 770.764 99.512 C 770.537 90.918, 770.256 89.477, 768.750 89.188 C 767.169 88.886, 767 89.917, 767 99.868
+              M 819.768 89.750 C 819.576 90.162, 819.285 95.112, 819.122 100.750 C 818.922 107.647, 819.181 111, 819.913 111 C 820.511 111, 821.337 111.005, 821.750 111.011 C 822.163 111.018, 822.725 107.345, 823 102.849 L 823.500 94.675 829.301 103.404 C 832.491 108.205, 835.641 111.954, 836.301 111.735 C 837.114 111.465, 837.591 107.745, 837.783 100.169 C 838.020 90.807, 837.824 89, 836.573 89 C 835.397 89, 835.019 90.716, 834.790 97.111 L 834.500 105.221 829 97.130 C 825.799 92.421, 822.793 89.030, 821.809 89.019 C 820.879 89.009, 819.961 89.338, 819.768 89.750
+              M 853 100.540 L 853 112.081 861.170 111.790 C 866.419 111.604, 869.481 111.070, 869.737 110.297 C 870.015 109.457, 868.081 109.005, 863.318 108.797 L 856.500 108.500 856.193 104.799 L 855.885 101.098 861.953 100.799 C 865.290 100.635, 868.020 100.050, 868.020 99.500 C 868.020 98.950, 865.316 98.366, 862.010 98.202 C 856.141 97.912, 856 97.838, 856 95.059 C 856 91.692, 857.377 91, 864.082 91 C 866.787 91, 869 90.550, 869 90 C 869 89.417, 865.667 89, 861 89 L 853 89 853 100.540
+              M 884 100.583 C 884 109.402, 884.298 112.069, 885.250 111.756 C 885.938 111.530, 886.725 109.130, 887 106.422 C 887.460 101.896, 887.698 101.522, 889.963 101.776 C 892.745 102.088, 896.672 105.391, 897.551 108.159 C 898.242 110.336, 901.610 112.359, 903.056 111.465 C 903.653 111.096, 902.638 108.844, 900.593 105.996 L 897.115 101.155 899.557 99.554 C 902.527 97.609, 902.840 93.070, 900.171 90.655 C 898.827 89.439, 896.441 89, 891.171 89 L 884 89 884 100.583
+              M 675.607 92.582 C 674.523 95.406, 674.958 106.558, 676.200 107.800 C 678.002 109.602, 682.475 109.245, 685.139 107.088 C 687.070 105.525, 687.500 104.234, 687.500 100 C 687.500 95.766, 687.070 94.475, 685.139 92.912 C 682.231 90.557, 676.461 90.357, 675.607 92.582
+              M 887 94.531 C 887 98.740, 888.671 99.682, 893.860 98.399 C 896.611 97.720, 897.582 96.917, 897.837 95.113 C 898.266 92.080, 896.586 91.035, 891.250 91.015 C 887.049 91, 887 91.041, 887 94.531
+              M 83.004 116.639 C 83.006 117.112, 84.380 121.100, 86.059 125.500 C 87.737 129.900, 90.393 136.875, 91.961 141 C 97.781 156.309, 96.623 155.932, 101.175 144.002 C 105.395 132.943, 105.665 129.191, 102.581 124.484 C 101.751 123.216, 98.693 121.054, 95.786 119.680 C 89.997 116.944, 82.998 115.278, 83.004 116.639
+              M 747.503 120.991 C 747.155 122.086, 747.152 123.436, 747.494 123.991 C 747.837 124.546, 747.725 125, 747.244 125 C 746.763 125, 745.306 128.037, 744.005 131.750 C 742.704 135.463, 740.852 140.280, 739.888 142.456 C 738.925 144.631, 738.357 146.769, 738.627 147.206 C 739.667 148.888, 741.160 147.861, 742.564 144.500 C 743.929 141.235, 744.329 141, 748.530 141 C 752.691 141, 753.159 141.265, 754.701 144.500 C 756.381 148.023, 759 149.261, 759 146.532 C 759 144.633, 750.928 125.682, 749.795 124.920 C 748.759 124.224, 749.838 121, 751.107 121 C 751.598 121, 752 120.550, 752 120 C 752 118.136, 748.139 118.987, 747.503 120.991
+              M 679.030 125.260 C 676.321 126.228, 675.148 127.495, 673.684 131.036 C 672.085 134.901, 671.977 136.201, 672.955 139.831 C 674.895 147.036, 682.454 149.926, 690.532 146.551 C 693.769 145.199, 694 144.799, 694 140.551 L 694 136 688.917 136 C 685.295 136, 683.953 136.359, 684.249 137.250 C 684.478 137.938, 685.941 138.725, 687.500 139 C 692.966 139.964, 691.404 143.868, 685.220 144.697 C 681.775 145.159, 680.757 144.848, 678.576 142.667 C 675.042 139.133, 674.985 132.924, 678.455 129.455 C 681.689 126.220, 685.655 126.296, 689.166 129.659 C 691.646 132.035, 692.012 132.132, 692.609 130.576 C 693.544 128.139, 690.153 125.039, 685.940 124.478 C 684.048 124.227, 680.938 124.579, 679.030 125.260
+              M 708.432 125.318 C 707.510 127.720, 708.463 147.500, 709.500 147.500 C 710.050 147.500, 710.637 145.363, 710.805 142.750 C 711.105 138.073, 711.162 138, 714.515 138 C 717.499 138, 718.327 138.619, 721.195 143 C 724.252 147.670, 725.839 148.827, 727.250 147.416 C 727.944 146.723, 724.511 140.669, 722.458 138.965 C 721.237 137.952, 721.396 137.476, 723.510 135.813 C 726.055 133.812, 726.793 129.800, 725.106 127.138 C 723.432 124.495, 709.338 122.957, 708.432 125.318
+              M 772.152 125 C 771.794 125.275, 771.641 130.563, 771.812 136.750 C 772.056 145.519, 772.430 148, 773.510 148 C 774.476 148, 774.987 146.411, 775.198 142.750 L 775.500 137.500 780.750 137.198 C 784.527 136.980, 786 136.489, 786 135.448 C 786 134.358, 784.626 134, 780.437 134 L 774.873 134 775.187 130.750 C 775.496 127.537, 775.565 127.497, 781.250 127.200 C 784.891 127.010, 786.999 126.460, 786.998 125.700 C 786.997 124.880, 784.752 124.500, 779.900 124.500 C 775.998 124.500, 772.511 124.725, 772.152 125
+              M 801.598 124.736 C 800.818 125.516, 800.818 146.484, 801.598 147.264 C 801.927 147.593, 802.827 147.620, 803.598 147.324 C 804.681 146.909, 805 144.331, 805 136 C 805 127.669, 804.681 125.091, 803.598 124.676 C 802.827 124.380, 801.927 124.407, 801.598 124.736
+              M 823.304 125.900 C 819.033 128.579, 817.199 134.384, 818.866 139.946 C 820.378 144.995, 824.160 148, 829 148 C 833.312 148, 838 144.837, 838 141.927 C 838 139.388, 835.312 139.442, 834.501 141.998 C 833.781 144.267, 830.121 145.498, 826.671 144.632 C 825.391 144.311, 823.816 142.891, 823.171 141.477 C 820.659 135.963, 822.534 128.406, 826.671 127.368 C 830.150 126.495, 833.783 127.740, 834.518 130.057 C 834.877 131.186, 835.666 131.945, 836.272 131.743 C 840.192 130.436, 835.964 125.056, 830.490 124.384 C 827.590 124.029, 825.627 124.443, 823.304 125.900
+              M 857.039 128.205 C 853.051 136.862, 849.887 146.009, 850.524 147.039 C 851.454 148.544, 853.651 146.525, 854.421 143.459 C 854.973 141.260, 855.563 141, 860.006 141 C 864.761 141, 865.037 141.153, 866.472 144.588 C 867.337 146.658, 868.507 147.988, 869.236 147.730 C 869.931 147.485, 870.424 146.658, 870.331 145.892 C 869.931 142.591, 862.166 125.672, 860.666 124.833 C 859.332 124.086, 858.640 124.730, 857.039 128.205
+              M 711.667 127.667 C 711.300 128.033, 711 129.608, 711 131.167 C 711 133.928, 711.138 134, 716.393 134 C 720.388 134, 721.943 133.590, 722.393 132.418 C 723.205 130.301, 723.221 130.364, 721.429 128.571 C 719.873 127.015, 712.959 126.375, 711.667 127.667
+              M 747.231 132.237 C 745.431 137.215, 745.672 138, 749 138 C 750.650 138, 751.967 137.662, 751.926 137.250 C 751.885 136.838, 751.089 134.775, 750.157 132.666 L 748.462 128.833 747.231 132.237
+              M 858.640 132.372 C 857.738 134.502, 857 136.639, 857 137.122 C 857 137.605, 858.350 138, 860 138 C 863.316 138, 863.503 137.285, 861.564 132 L 860.280 128.500 858.640 132.372" stroke="none" fill="#504728" fill-rule="evenodd"/>
+          </defs>
+          <svg class="hero__logo-slice" width="145" height="185" viewBox="0 0 145 185"><use class="char" href="#hero-wordmark-art" /></svg>
+          <svg class="hero__logo-slice" x="145" width="43" height="185" viewBox="145 0 43 185"><use class="char" href="#hero-wordmark-art" /></svg>
+          <svg class="hero__logo-slice" x="188" width="103" height="185" viewBox="188 0 103 185"><use class="char" href="#hero-wordmark-art" /></svg>
+          <svg class="hero__logo-slice" x="291" width="118" height="185" viewBox="291 0 118 185"><use class="char" href="#hero-wordmark-art" /></svg>
+          <svg class="hero__logo-slice" x="409" width="105" height="185" viewBox="409 0 105 185"><use class="char" href="#hero-wordmark-art" /></svg>
+          <svg class="hero__logo-slice" x="514" width="40" height="185" viewBox="514 0 40 185"><use class="char" href="#hero-wordmark-art" /></svg>
+          <svg class="hero__logo-slice" x="554" width="111" height="185" viewBox="554 0 111 185"><use class="char" href="#hero-wordmark-art" /></svg>
+          <svg class="hero__logo-slice" x="665" width="255" height="185" viewBox="665 0 255 185"><use class="char" href="#hero-wordmark-art" /></svg>
+        </svg>
       </h1>
-      <p class="hero__sub label">designer gráfica</p>
 
       <div class="hero__bottom">
         <p class="hero__phrase"><em>Identidades</em> que contam histórias.</p>
@@ -95,32 +145,33 @@
     </section>
 
     <!-- ===== 4. Sobre ===== -->
-    <section class="about" id="sobre" data-bg="#E4E0CE" data-fg="#4F4728">
+    <section class="about" id="sobre" data-bg="#E4E1CE" data-fg="#504728">
       <div class="about__grid">
         <figure class="about__photo">
           <div class="about__photo-inner">
-            <img src="assets/monograma.png" alt="" class="about__photo-mono" />
-            <span class="label">sua foto aqui</span>
+            <img src="assets/instagram/vitoria-retrato.jpg" width="640" height="640" alt="Vitória sorrindo" class="about__portrait" decoding="async" />
           </div>
         </figure>
 
         <div class="about__text">
           <p class="label">[ sobre ]</p>
-          <p class="about__lead js-words">
-            Sou Vitória, designer gráfica. Acredito que toda marca nasce de uma história — e o meu trabalho é traduzi-la em forma, cor e tipografia. Crio identidades com intenção, delicadeza e estratégia, para negócios que querem ser lembrados pelo que são.
-          </p>
+          <h2 class="about__lead js-words">Design com estratégia para marcas que querem se destacar.</h2>
+          <div class="about__details">
+            <p>Sou Vitória, formada em Design Gráfico. Há mais de seis anos, crio identidades visuais que traduzem o que cada marca tem de próprio e a aproximam de quem ela quer alcançar.</p>
+            <p>Atendo clientes no Brasil e já desenvolvi projetos para empreendedores e marcas na Espanha e em Portugal.</p>
+          </div>
 
           <ul class="stats">
-            <li><strong><span class="js-counter" data-to="60">0</span>+</strong><span class="label">marcas criadas</span></li>
-            <li><strong><span class="js-counter" data-to="6">0</span></strong><span class="label">anos de estrada</span></li>
-            <li><strong><span class="js-counter" data-to="100">0</span>%</strong><span class="label">feito com afeto</span></li>
+            <li><strong><span class="js-counter" data-to="6">6</span>+</strong><span class="label">anos de atuação</span></li>
+            <li><strong><span class="js-counter" data-to="3">3</span></strong><span class="label">países com projetos</span></li>
+            <li><strong><span class="js-counter" data-to="14" data-portfolio-count>14</span>+</strong><span class="label">itens no portfólio</span></li>
           </ul>
         </div>
       </div>
     </section>
 
     <!-- ===== 5. Serviços ===== -->
-    <section class="services" id="servicos" data-bg="#E4E0CE" data-fg="#4F4728">
+    <section class="services" id="servicos" data-bg="#E4E1CE" data-fg="#504728">
       <header class="section-head">
         <p class="label">[ serviços ]</p>
         <h2 class="display reveal-up">Três pilares<br /><em>para a sua marca</em></h2>
@@ -131,31 +182,28 @@
           <span class="pillar__fill" style="--fill: var(--oliva)"></span>
           <span class="pillar__line"></span>
           <p class="pillar__num">[<span class="js-pillar" data-to="1">00</span>]</p>
-          <h3>Branding &amp; <em>identidade visual</em></h3>
-          <p>Logotipo, paleta, tipografia e manual de marca. Uma identidade completa, pensada do conceito ao último detalhe.</p>
-          <ul class="label"><li>naming visual</li><li>logotipo</li><li>manual de marca</li></ul>
+          <h3>Identidade <em>visual</em></h3>
+          <p>Para marcas que estão começando ou querem aprimorar sua comunicação. Criamos uma identidade alinhada ao seu posicionamento.</p>
         </article>
         <article class="pillar" data-cursor-hover>
           <span class="pillar__fill" style="--fill: var(--marrom)"></span>
           <span class="pillar__line"></span>
           <p class="pillar__num">[<span class="js-pillar" data-to="2">00</span>]</p>
-          <h3>Social <em>media</em></h3>
-          <p>Direção visual para o Instagram, templates editáveis e peças que mantêm a sua marca reconhecível no feed.</p>
-          <ul class="label"><li>templates</li><li>grid &amp; feed</li><li>destaques</li></ul>
+          <h3>Design <em>de posts</em></h3>
+          <p>Para marcas que já têm identidade visual. Você envia o conteúdo e as referências, e criamos as peças para as suas redes sociais.</p>
         </article>
         <article class="pillar" data-cursor-hover>
           <span class="pillar__fill" style="--fill: var(--oliva-escuro)"></span>
           <span class="pillar__line"></span>
           <p class="pillar__num">[<span class="js-pillar" data-to="3">00</span>]</p>
-          <h3>Editorial &amp; <em>embalagens</em></h3>
-          <p>Catálogos, cardápios, rótulos e papelaria. O impresso como extensão tátil da sua história.</p>
-          <ul class="label"><li>catálogos</li><li>rótulos</li><li>papelaria</li></ul>
+          <h3>Documentos <em>editáveis</em></h3>
+          <p>Propostas comerciais, mídia kits, portfólios e outros PDFs. Criamos o layout a partir do seu conteúdo e entregamos o arquivo editável no Canva.</p>
         </article>
       </div>
     </section>
 
     <!-- ===== 6. Projetos (scroll horizontal pinado) ===== -->
-    <section class="projects" id="projetos" data-bg="#586040" data-fg="#F6F6F7">
+    <section class="projects" id="projetos" data-bg="#59603F" data-fg="#F7F7F7">
       <div class="projects__pin">
         <div class="projects__head">
           <p class="label">[ projetos selecionados ]</p>
@@ -164,70 +212,147 @@
         <div class="projects__track">
           <div class="projects__intro">
             <h2 class="display">Marcas que<br /><em>ganharam voz</em></h2>
-            <p>Uma seleção de identidades, embalagens e peças editoriais. Arraste o olhar →</p>
+            <p>Identidades visuais e suas aplicações. Abra um projeto para ver os mockups.</p>
+            <div class="projects__links">
+              <a class="projects__more roll" href="#arquivo" data-scroll-to>Ver mais trabalhos ↗</a>
+              <a class="projects__more roll" href="#projetos-editoriais" data-scroll-to>Ver posts e documentos ↗</a>
+            </div>
           </div>
 
-          <article class="project project--tall" data-cursor="ver projeto">
-            <div class="project__media" style="--c1:#E4E0CE;--c2:#cfc8ad">
-              <div class="project__inner"><img src="assets/monograma.png" alt="" class="project__mono" /></div>
-            </div>
-            <div class="project__meta"><span class="label">01</span><h3>Casa Alecrim</h3><span class="label">branding · 2026</span></div>
-          </article>
+          <div class="projects__cards" id="projetos-carrossel">
+            <article class="project project--tall">
+              <a class="project__link" href="assets/projetos/amari-studio-1.jpeg" data-portfolio="amari-studio" data-cursor="ver projeto" aria-label="Ver mockups de Amari Studio">
+                <div class="project__media" style="--c1:#E4E1CE;--c2:#cfc8ad">
+                  <div class="project__inner"><img src="assets/portfolio/amari-studio-1.jpg" alt="Ecobag clara com a marca Amari Studio" loading="lazy" decoding="async" class="project__image" /></div>
+                </div>
+                <div class="project__meta"><span class="label">01</span><h3>Amari Studio</h3><span class="label" data-portfolio-category>identidade visual · aplicações</span></div>
+              </a>
+            </article>
 
-          <article class="project project--wide" data-cursor="ver projeto">
-            <div class="project__media" style="--c1:#604D42;--c2:#4a3b32">
-              <div class="project__inner"><img src="assets/monograma.png" alt="" class="project__mono is-light" /></div>
-            </div>
-            <div class="project__meta"><span class="label">02</span><h3>Ateliê Lume</h3><span class="label">identidade visual · 2026</span></div>
-          </article>
+            <article class="project project--wide">
+              <a class="project__link" href="assets/projetos/brilhar-2.jpeg" data-portfolio="brilhar" data-cursor="ver projeto" aria-label="Ver mockups de Brilhar">
+                <div class="project__media" style="--c1:#604C41;--c2:#4a3b32">
+                  <div class="project__inner"><img src="assets/portfolio/brilhar-2.jpg" alt="Caixa Brilhar com a estampa da marca" loading="lazy" decoding="async" class="project__image" /></div>
+                </div>
+                <div class="project__meta"><span class="label">02</span><h3>Brilhar</h3><span class="label" data-portfolio-category>identidade visual · embalagem</span></div>
+              </a>
+            </article>
 
-          <article class="project" data-cursor="ver projeto">
-            <div class="project__media" style="--c1:#F6F6F7;--c2:#E4E0CE">
-              <div class="project__inner"><img src="assets/monograma.png" alt="" class="project__mono" /></div>
-            </div>
-            <div class="project__meta"><span class="label">03</span><h3>Flor de Sal</h3><span class="label">embalagens · 2025</span></div>
-          </article>
+            <article class="project">
+              <a class="project__link" href="assets/projetos/kelson-nogueira-1.jpeg" data-portfolio="kelson-nogueira" data-cursor="ver projeto" aria-label="Ver mockups de Kelson Nogueira">
+                <div class="project__media" style="--c1:#F7F7F7;--c2:#E4E1CE">
+                  <div class="project__inner"><img src="assets/portfolio/kelson-nogueira-1.jpg" alt="Marca Kelson Nogueira em uma superfície preta texturizada" loading="lazy" decoding="async" class="project__image" /></div>
+                </div>
+                <div class="project__meta"><span class="label">03</span><h3>Kelson Nogueira</h3><span class="label" data-portfolio-category>identidade visual · personal trainer</span></div>
+              </a>
+            </article>
 
-          <article class="project project--tall" data-cursor="ver projeto">
-            <div class="project__media" style="--c1:#2E2E1E;--c2:#4F4728">
-              <div class="project__inner"><img src="assets/monograma.png" alt="" class="project__mono is-light" /></div>
-            </div>
-            <div class="project__meta"><span class="label">04</span><h3>Revista Raiz</h3><span class="label">editorial · 2025</span></div>
-          </article>
+            <article class="project project--tall">
+              <a class="project__link" href="assets/projetos/larissa-souza-1.jpeg" data-portfolio="larissa-souza" data-cursor="ver projeto" aria-label="Ver mockups de Larissa Souza">
+                <div class="project__media" style="--c1:#2D2E1C;--c2:#504728">
+                  <div class="project__inner"><img src="assets/portfolio/larissa-souza-1.jpg" alt="Aplicação da marca Larissa Souza em uma fachada" loading="lazy" decoding="async" class="project__image" /></div>
+                </div>
+                <div class="project__meta"><span class="label">04</span><h3>Larissa Souza</h3><span class="label" data-portfolio-category>identidade visual · beleza</span></div>
+              </a>
+            </article>
 
-          <article class="project project--wide" data-cursor="ver projeto">
-            <div class="project__media" style="--c1:#E4E0CE;--c2:#b9b294">
-              <div class="project__inner"><img src="assets/monograma.png" alt="" class="project__mono" /></div>
-            </div>
-            <div class="project__meta"><span class="label">05</span><h3>Café Oliva</h3><span class="label">social media · 2025</span></div>
-          </article>
+            <article class="project project--wide">
+              <a class="project__link" href="assets/projetos/lorhanna-lima-1.jpeg" data-portfolio="lorhanna-lima" data-cursor="ver projeto" aria-label="Ver mockups de Lorhanna Lima">
+                <div class="project__media" style="--c1:#E4E1CE;--c2:#b9b294">
+                  <div class="project__inner"><img src="assets/portfolio/lorhanna-lima-1.jpg" alt="Papelaria de Lorhanna Lima em uma prancheta" loading="lazy" decoding="async" class="project__image" /></div>
+                </div>
+                <div class="project__meta"><span class="label">05</span><h3>Lorhanna Lima</h3><span class="label" data-portfolio-category>identidade visual · fisioterapia</span></div>
+              </a>
+            </article>
 
-          <article class="project" data-cursor="ver projeto">
-            <div class="project__media" style="--c1:#4F4728;--c2:#604D42">
-              <div class="project__inner"><img src="assets/monograma.png" alt="" class="project__mono is-light" /></div>
-            </div>
-            <div class="project__meta"><span class="label">06</span><h3>Studio Manta</h3><span class="label">branding · 2024</span></div>
-          </article>
+            <article class="project">
+              <a class="project__link" href="assets/projetos/paula-santos-1.jpeg" data-portfolio="paula-santos" data-cursor="ver projeto" aria-label="Ver mockups de Paula Santos">
+                <div class="project__media" style="--c1:#504728;--c2:#604C41">
+                  <div class="project__inner"><img src="assets/portfolio/paula-santos-1.jpg" alt="Marca Paula Santos aplicada à composição editorial de beleza" loading="lazy" decoding="async" class="project__image" /></div>
+                </div>
+                <div class="project__meta"><span class="label">06</span><h3>Paula Santos</h3><span class="label" data-portfolio-category>identidade visual · aplicação editorial</span></div>
+              </a>
+            </article>
+          </div>
+        </div>
+        <div class="projects__arrows" role="group" aria-label="Navegação dos projetos" hidden>
+          <button class="projects__arrow" type="button" aria-label="Projeto anterior" aria-controls="projetos-carrossel">←</button>
+          <button class="projects__arrow" type="button" aria-label="Próximo projeto" aria-controls="projetos-carrossel">→</button>
         </div>
       </div>
     </section>
 
     <!-- ===== 6b. Lab — galeria em anel 3D ===== -->
-    <section class="ring-section" data-bg="#4F4728" data-fg="#E4E0CE">
+    <section class="ring-section" id="galeria" data-bg="#504728" data-fg="#E4E1CE">
       <div class="ring-section__pin">
         <div class="ring-section__head">
           <p class="label">[ arquivo ]</p>
           <h2 class="display">Um pouco de <em>tudo</em></h2>
         </div>
-        <div class="ring-stage">
+        <div class="ring-stage" aria-hidden="true">
           <div class="ring"></div>
         </div>
-        <p class="label ring-section__hint">role para girar</p>
+        <div class="ring-controls" role="group" aria-label="Controles do anel">
+          <button class="ring-controls__button" type="button" data-ring-step="-1" aria-label="Imagem anterior">←</button>
+          <p class="ring-controls__status">
+            <span class="ring-controls__name"></span>
+            <span class="label ring-controls__count"></span>
+          </p>
+          <button class="ring-controls__button" type="button" data-ring-step="1" aria-label="Próxima imagem">→</button>
+          <span class="ring-controls__announcement" role="status"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="portfolio-archive" id="arquivo" aria-labelledby="portfolio-archive-title">
+      <header class="portfolio-archive__head">
+        <h2 class="display" id="portfolio-archive-title">Mais <em>trabalhos</em></h2>
+        <p>Abra uma identidade para ver suas aplicações.</p>
+      </header>
+      <ul class="portfolio-archive__list">
+        <li><a href="assets/projetos/charme-1.jpeg" data-portfolio="charme"><img src="assets/portfolio/anel/charme-1.jpg" alt="" loading="lazy" decoding="async" /><h3>Charme</h3><span data-portfolio-category>Identidade visual · moda feminina</span></a></li>
+        <li><a href="assets/projetos/dany-silva-1.jpeg" data-portfolio="dany-silva"><img src="assets/portfolio/anel/dany-silva-1.jpg" alt="" loading="lazy" decoding="async" /><h3>Dany Silva</h3><span data-portfolio-category>Identidade visual · manicure e pedicure</span></a></li>
+        <li><a href="assets/projetos/dra-mayara-miranda-1.jpeg" data-portfolio="dra-mayara-miranda"><img src="assets/portfolio/anel/dra-mayara-miranda-1.jpg" alt="" loading="lazy" decoding="async" /><h3>Dra. Mayara Miranda</h3><span data-portfolio-category>Identidade visual · marca profissional</span></a></li>
+        <li><a href="assets/projetos/larissa-silva-1.jpeg" data-portfolio="larissa-silva"><img src="assets/portfolio/anel/larissa-silva-1.jpg" alt="" loading="lazy" decoding="async" /><h3>Larissa Silva</h3><span data-portfolio-category>Identidade visual · micropigmentação</span></a></li>
+        <li><a href="assets/projetos/mariana-espindola-1.jpeg" data-portfolio="mariana-espindola"><img src="assets/portfolio/anel/mariana-espindola-1.jpg" alt="" loading="lazy" decoding="async" /><h3>Mariana Espíndola</h3><span data-portfolio-category>Identidade visual · psicologia clínica</span></a></li>
+      </ul>
+    </section>
+
+    <section class="studio-work" id="projetos-editoriais" aria-labelledby="studio-work-heading" data-bg="#E4E1CE" data-fg="#504728">
+      <header class="section-head">
+        <h2 class="display reveal-up" id="studio-work-heading">Posts e <em>documentos.</em></h2>
+        <p>Trabalhos de design para redes sociais, portfólios e mídia kits.</p>
+      </header>
+      <div class="studio-work__grid">
+        <article class="studio-work__item">
+          <a class="studio-work__preview" href="assets/instagram/portfolio-jamile-capa.jpg" data-portfolio-image aria-label="Ampliar o portfólio de Jamile de Oliveira">
+            <div class="studio-work__image"><img src="assets/instagram/portfolio-jamile-capa.jpg" width="1120" height="1402" alt="Capa do portfólio de Jamile de Oliveira com fotografias e título editorial" loading="lazy" decoding="async" /></div>
+            <h3>Jamile de Oliveira</h3>
+            <p class="label" data-portfolio-category>Portfólio</p>
+          </a>
+          <a class="studio-work__source" href="https://www.instagram.com/vitoria.designergf/p/DgWeTfRFWVq/" target="_blank" rel="noopener">Ver publicação <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="studio-work__item">
+          <a class="studio-work__preview" href="assets/instagram/midia-kit-amanda-capa.jpg" data-portfolio-image aria-label="Ampliar o mídia kit de Amanda Calderan">
+            <div class="studio-work__image"><img src="assets/instagram/midia-kit-amanda-capa.jpg" width="1120" height="1402" alt="Capa, apresentação e páginas internas do mídia kit de Amanda Calderan" loading="lazy" decoding="async" /></div>
+            <h3>Amanda Calderan</h3>
+            <p class="label" data-portfolio-category>Mídia kit</p>
+          </a>
+          <a class="studio-work__source" href="https://www.instagram.com/vitoria.designergf/p/DgWSEb1oL1S/" target="_blank" rel="noopener">Ver publicação <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="studio-work__item">
+          <a class="studio-work__preview" href="assets/instagram/artes-de-perfil.jpg" data-portfolio-image aria-label="Ampliar a seleção de artes para redes sociais">
+            <div class="studio-work__image"><img src="assets/instagram/artes-de-perfil.jpg" width="640" height="640" alt="Composição com diferentes peças de redes sociais criadas pela Vitória" loading="lazy" decoding="async" /></div>
+            <h3>Artes para redes sociais</h3>
+            <p class="label" data-portfolio-category>Design de posts</p>
+          </a>
+          <a class="studio-work__source" href="https://www.instagram.com/vitoria.designergf/p/DgSbB2FFeV3/" target="_blank" rel="noopener">Ver publicação <span aria-hidden="true">↗</span></a>
+        </article>
       </div>
     </section>
 
     <!-- ===== 7. Processo ===== -->
-    <section class="process" id="processo" data-bg="#E4E0CE" data-fg="#4F4728">
+    <section class="process" id="processo" data-bg="#E4E1CE" data-fg="#504728">
       <header class="section-head">
         <p class="label">[ processo ]</p>
         <h2 class="display reveal-up">Do primeiro café<br /><em>à marca pronta</em></h2>
@@ -246,7 +371,7 @@
     </section>
 
     <!-- ===== 8. Depoimentos ===== -->
-    <section class="testimonials" id="depoimentos" data-bg="#586040" data-fg="#F6F6F7">
+    <section class="testimonials" id="depoimentos" data-bg="#59603F" data-fg="#F7F7F7">
       <header class="section-head section-head--row">
         <div>
           <p class="label">[ depoimentos ]</p>
@@ -286,27 +411,35 @@
     </section>
 
     <!-- ===== 9. Contato ===== -->
-    <section class="contact" id="contato" data-bg="#2E2E1E" data-fg="#E4E0CE">
-      <p class="label">[ contato ]</p>
-      <h2 class="contact__title">
-        <span class="line"><span>Vamos criar</span></span>
-        <span class="line"><span><em>juntas?</em></span></span>
-      </h2>
+    <section class="contact" id="contato" aria-labelledby="contact-heading" data-bg="#2D2E1C" data-fg="#E4E1CE">
+      <div class="contact__intro">
+        <p class="label">[ contato ]</p>
+        <h2 class="contact__title" id="contact-heading">
+          <span class="line"><span>Vamos criar</span></span>
+          <span class="line"><span><em>algo novo?</em></span></span>
+        </h2>
+      </div>
       <div class="contact__actions">
-        <a href="https://wa.me/5500000000000" target="_blank" rel="noopener" class="cta magnetic" data-cursor-hover>
-          <span class="cta__text roll-static">Começar um projeto</span>
+        <p class="contact__prompt">Me conte sobre seu projeto.</p>
+        <a href="https://www.instagram.com/vitoria.designergf/" target="_blank" rel="noopener" class="cta magnetic" data-cursor-hover>
+          <span class="cta__text">Falar pelo Instagram</span>
+          <span class="cta__arrow" aria-hidden="true">↗</span>
         </a>
-        <div class="contact__links">
-          <a href="https://wa.me/5500000000000" target="_blank" rel="noopener" class="roll">WhatsApp</a>
-          <a href="https://instagram.com/" target="_blank" rel="noopener" class="roll">Instagram</a>
-          <a href="mailto:contato@exemplo.com" class="roll">E-mail</a>
-        </div>
+        <a href="https://wa.me/557599324355" target="_blank" rel="noopener" class="cta cta--secondary magnetic" data-cursor-hover>
+          <span class="cta__text">Falar pelo WhatsApp</span>
+          <span class="cta__arrow" aria-hidden="true">↗</span>
+        </a>
+        <dl class="contact__channels">
+          <div><dt>Instagram</dt><dd>@vitoria.designergf</dd></div>
+          <div><dt>WhatsApp</dt><dd>+55 75 9932-4355</dd></div>
+        </dl>
+        <img class="contact__mark" src="assets/monograma.png" width="440" height="440" alt="" aria-hidden="true" decoding="async" />
       </div>
     </section>
   </main>
 
   <!-- ===== 10. Footer ===== -->
-  <footer class="footer" data-bg="#2E2E1E" data-fg="#E4E0CE">
+  <footer class="footer" data-bg="#2D2E1C" data-fg="#E4E1CE">
     <div class="footer__spin"><img src="assets/monograma.png" alt="" /></div>
     <img src="assets/logo.png" alt="Vitória — designer gráfica" class="footer__logo" />
     <div class="footer__bottom label">
@@ -314,6 +447,27 @@
       <a href="#hero" class="roll" data-scroll-to>voltar ao topo ↑</a>
     </div>
   </footer>
+
+  <dialog class="portfolio-viewer" aria-labelledby="portfolio-title" data-lenis-prevent>
+    <div class="portfolio-viewer__panel">
+      <header class="portfolio-viewer__head">
+        <div>
+          <p class="label portfolio-viewer__category"></p>
+          <h2 id="portfolio-title"></h2>
+        </div>
+        <form method="dialog"><button class="portfolio-viewer__close" type="submit" autofocus>Fechar</button></form>
+      </header>
+      <figure class="portfolio-viewer__figure">
+        <div class="portfolio-viewer__frame"></div>
+        <figcaption aria-live="polite"></figcaption>
+      </figure>
+      <div class="portfolio-viewer__controls">
+        <button type="button" data-portfolio-step="-1" aria-label="Mockup anterior">← Anterior</button>
+        <span class="label portfolio-viewer__count"></span>
+        <button type="button" data-portfolio-step="1" aria-label="Próximo mockup">Próximo →</button>
+      </div>
+    </div>
+  </dialog>
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>

@@ -17,6 +17,73 @@
 
   /* ---------- utilidades que valem com ou sem motion ---------- */
 
+  const mockups = {
+    'amari-studio': ['Ecobag com a marca', 'Logotipo no celular', 'Composição da marca no tablet'],
+    brilhar: ['Cartela expositora de joias', 'Caixa com padrão gráfico'],
+    'kelson-nogueira': ['Marca sobre papel texturizado', 'Mochila saco com a marca'],
+    'larissa-souza': ['Aplicação em fachada', 'Aplicação em caneca'],
+    'lorhanna-lima': ['Papelaria na prancheta', 'Composição da marca sobre retrato'],
+    'paula-santos': ['Composição editorial de beleza', 'Marca em papel texturizado'],
+    charme: ['Sacola com padrão gráfico', 'Cartão com a assinatura'],
+    'dany-silva': ['Aplicação em letreiro iluminado', 'Marca sobre superfície texturizada'],
+    'dra-mayara-miranda': ['Aplicação em caneca', 'Apresentação da marca sobre fundo de consultório'],
+    'larissa-silva': ['Marca apresentada em tablet', 'Cartão com a assinatura'],
+    'mariana-espindola': ['Aplicação em ecobag verde', 'Cartão com a marca', 'Aplicação em ecobag roxa'],
+  };
+  const portfolioLinks = $$('[data-portfolio], [data-portfolio-image]');
+  const portfolioCount = $('[data-portfolio-count]');
+  portfolioCount.dataset.to = String(portfolioLinks.length);
+  portfolioCount.textContent = portfolioCount.dataset.to;
+  const mockupBase = (project, index) => `${project}-${index + 1}`;
+  setupPortfolio();
+
+  const track = $('.projects__track');
+  const projects = $$('.project', track);
+  const projIndexEl = $('.js-proj-index');
+  function setProjectIndex(index) { projIndexEl.textContent = String(index).padStart(2, '0'); }
+
+  const projectRail = $('.projects__cards', track);
+  const projectArrows = $('.projects__arrows');
+  const [previousProject, nextProject] = $$('button', projectArrows);
+  const narrowProjects = window.matchMedia('(max-width: 760px)');
+  const selectedProject = () => Math.max(0, Math.min(projects.length - 1, Math.round(projectRail.scrollLeft / projectRail.clientWidth)));
+  const updateProjectArrows = () => {
+    if (!narrowProjects.matches) return;
+    const index = selectedProject();
+    setProjectIndex(index + 1);
+    previousProject.setAttribute('aria-disabled', String(index === 0));
+    nextProject.setAttribute('aria-disabled', String(index === projects.length - 1));
+  };
+  const syncProjectGallery = () => {
+    projectArrows.hidden = !narrowProjects.matches;
+    updateProjectArrows();
+  };
+  function stepProject(direction) {
+    const index = selectedProject() + direction;
+    if (index < 0 || index >= projects.length) return;
+    projectRail.scrollTo({ left: index * projectRail.clientWidth, behavior: reduced ? 'instant' : 'smooth' });
+  }
+  projectRail.classList.add('is-carousel');
+  projectRail.addEventListener('scroll', updateProjectArrows, { passive: true });
+  previousProject.addEventListener('click', () => stepProject(-1));
+  nextProject.addEventListener('click', () => stepProject(1));
+  narrowProjects.addEventListener('change', syncProjectGallery);
+  syncProjectGallery();
+
+  const mobileMenu = $('.header__menu');
+  $$('a', mobileMenu).forEach((link) => link.addEventListener('click', () => {
+    mobileMenu.open = false;
+    const section = $(link.hash);
+    section.setAttribute('tabindex', '-1');
+    section.focus({ preventScroll: true });
+  }));
+  mobileMenu.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !mobileMenu.open) return;
+    event.preventDefault();
+    mobileMenu.open = false;
+    $('summary', mobileMenu).focus();
+  });
+
   // Links com texto duplicado (o segundo desliza por baixo no hover)
   $$('.roll').forEach((el) => {
     const text = el.textContent.trim();
@@ -50,7 +117,6 @@
      MOTION
      ========================================================= */
   gsap.registerPlugin(ScrollTrigger);
-  document.body.classList.add('is-loading');
 
   /* ---------- Lenis (smooth scroll) ---------- */
   let lenis = null;
@@ -62,8 +128,13 @@
     lenis.stop();
   }
   const scrollToTarget = (target) => {
-    if (lenis) lenis.scrollTo(target, { duration: 1.6, offset: 0 });
-    else $(target)?.scrollIntoView({ behavior: 'smooth' });
+    const section = $(target);
+    if (!section) return;
+    if (lenis) {
+      const margin = parseFloat(getComputedStyle(section).scrollMarginTop) || 0;
+      const destination = section.getBoundingClientRect().top + window.scrollY - margin;
+      lenis.scrollTo(destination, { duration: 1.6 });
+    } else section.scrollIntoView({ behavior: 'smooth' });
   };
   $$('[data-scroll-to]').forEach((a) => a.addEventListener('click', (e) => {
     e.preventDefault();
@@ -135,8 +206,7 @@
 
   /* ---------- Estados iniciais do hero (escondidos atrás do loader) ---------- */
   const chars = $$('.hero__title .char');
-  gsap.set(chars, { yPercent: 115, rotate: 6 });
-  gsap.set('.hero__sub', { letterSpacing: '0em', marginRight: '0em', opacity: 0 });
+  gsap.set(chars, { y: 185 });
   gsap.set(['.hero__phrase', '.hero__top', '.scroll-ind'], { y: 30, opacity: 0 });
   gsap.set('.header', { y: -40, opacity: 0 });
 
@@ -144,6 +214,7 @@
      1. LOADER
      ========================================================= */
   function runLoader() {
+    document.body.classList.add('is-loading');
     const paths = $$('.loader__svg .draw');
     paths.forEach((p) => {
       const len = p.getTotalLength();
@@ -168,7 +239,7 @@
         v: 100, duration: 2.6, ease: 'power3.inOut',
         onUpdate: () => (countEl.textContent = String(Math.round(count.v)).padStart(3, '0')),
       }, 0)
-      .to('.draw--fill', { fill: 'rgba(79,71,40,.25)', duration: .6 }, 1.6)
+      .to('.draw--fill', { fill: 'rgba(80,71,40,.25)', duration: .6 }, 1.6)
       .to('.loader__img', { opacity: 1, duration: .7, ease: 'power2.out' }, 2.1)
       .to('.loader__svg', { opacity: 0, duration: .5 }, 2.3)
       .to('.loader__content', { y: -20, opacity: 0, scale: .96, duration: .6, ease: 'power3.in' }, 2.85)
@@ -183,8 +254,7 @@
      ========================================================= */
   function heroIntro() {
     return gsap.timeline()
-      .to(chars, { yPercent: 0, rotate: 0, duration: 1.5, stagger: 0.075, ease: 'expo.out' }, 0)
-      .to('.hero__sub', { letterSpacing: '0.7em', marginRight: '-0.7em', opacity: 1, duration: 2, ease: 'expo.out' }, 0.45)
+      .to(chars, { y: 0, duration: 1.5, stagger: 0.075, ease: 'expo.out' }, 0)
       .to(['.hero__top', '.hero__phrase', '.scroll-ind'], { y: 0, opacity: 1, duration: 1.2, stagger: 0.1, ease: 'expo.out' }, 0.7)
       .to('.header', { y: 0, opacity: 1, duration: 1.2, ease: 'expo.out' }, 0.8);
   }
@@ -194,76 +264,168 @@
      ========================================================= */
 
   /* ---------- 6. Projetos: scroll horizontal ---------- */
-  const track = $('.projects__track');
-  const projIndexEl = $('.js-proj-index');
-  const projects = $$('.project');
   const hDist = () => Math.max(0, track.scrollWidth - innerWidth);
-  const skewTo = gsap.quickTo(projects, 'skewX', { duration: 0.5, ease: 'power3.out' });
-
-  const hTween = gsap.to(track, {
-    x: () => -hDist(),
-    ease: 'none',
-    scrollTrigger: {
-      trigger: '.projects',
-      start: 'top top',
-      end: () => '+=' + hDist(),
-      pin: true,
-      scrub: 1,
-      invalidateOnRefresh: true,
-      onUpdate: (self) => {
-        const i = Math.min(projects.length, Math.max(1, Math.ceil(self.progress * projects.length) || 1));
-        projIndexEl.textContent = String(i).padStart(2, '0');
-        skewTo(gsap.utils.clamp(-4, 4, self.getVelocity() / -500));
+  const projectMedia = gsap.matchMedia();
+  projectMedia.add('(min-width: 761px)', () => {
+    const skewTo = gsap.quickTo(projects, 'skewX', { duration: 0.5, ease: 'power3.out' });
+    const hTween = gsap.to(track, {
+      x: () => -hDist(),
+      ease: 'none',
+      scrollTrigger: {
+        trigger: '.projects',
+        start: 'top top',
+        end: () => '+=' + hDist(),
+        pin: true,
+        scrub: 0.35,
+        invalidateOnRefresh: true,
+        onUpdate(self) {
+          setProjectIndex(Math.min(projects.length, Math.max(1, Math.ceil(self.progress * projects.length))));
+          skewTo(gsap.utils.clamp(-4, 4, self.getVelocity() / -500));
+        },
+        onScrubComplete: () => skewTo(0),
       },
-      onScrubComplete: () => skewTo(0),
-    },
-  });
-  // parallax interno das imagens
-  projects.forEach((card) => {
-    gsap.fromTo($('.project__inner', card), { xPercent: -9 }, {
-      xPercent: 9, ease: 'none',
-      scrollTrigger: { trigger: card, containerAnimation: hTween, start: 'left right', end: 'right left', scrub: true },
     });
-  });
-  // entrada dos cards quando a seção chega
-  gsap.from(['.projects__intro', ...projects], {
-    y: 100, opacity: 0, duration: 1.4, stagger: 0.1, ease: 'expo.out',
-    scrollTrigger: { trigger: '.projects', start: 'top 65%' },
+    const revealFocusedProject = (event) => {
+      const card = event.target.closest('.project');
+      if (!card || !hDist()) return;
+      const { left, right } = card.getBoundingClientRect();
+      if (left >= 0 && right <= innerWidth) return;
+      const trigger = hTween.scrollTrigger;
+      const offset = card.offsetLeft - (innerWidth - card.offsetWidth) / 2;
+      const progress = gsap.utils.clamp(0, 1, offset / hDist());
+      const position = trigger.start + (trigger.end - trigger.start) * progress;
+      if (lenis) lenis.scrollTo(position, { immediate: true });
+      else window.scrollTo(0, position);
+    };
+    track.addEventListener('focusin', revealFocusedProject);
+    projects.forEach((card) => {
+      gsap.fromTo($('.project__inner', card), { xPercent: -9 }, {
+        xPercent: 9, ease: 'none',
+        scrollTrigger: { trigger: card, containerAnimation: hTween, start: 'left right', end: 'right left', scrub: true },
+      });
+    });
+    gsap.from(['.projects__intro', ...projects], {
+      y: 100, opacity: 0, duration: 1.4, stagger: 0.1, ease: 'expo.out',
+      scrollTrigger: { trigger: '.projects', start: 'top 65%' },
+    });
+    return () => track.removeEventListener('focusin', revealFocusedProject);
   });
 
   /* ---------- 6b. Galeria em anel 3D ---------- */
-  const ring = $('.ring');
-  const ringItems = [
-    ['logotipo', '#E4E0CE', false], ['rótulo', '#604D42', true], ['cardápio', '#586040', true],
-    ['papelaria', '#F6F6F7', false], ['feed', '#2E2E1E', true], ['tag', '#E4E0CE', false],
-    ['catálogo', '#604D42', true], ['embalagem', '#586040', true], ['cartão', '#F6F6F7', false],
-    ['sacola', '#2E2E1E', true], ['adesivo', '#E4E0CE', false], ['manual', '#604D42', true],
-  ];
+  const ringSection = $('.ring-section');
+  const ringFrame = $('.ring-section__pin', ringSection);
+  const ringStage = $('.ring-stage', ringFrame);
+  const ring = $('.ring', ringStage);
+  const [previousRingButton, nextRingButton] = $$('[data-ring-step]', ringSection);
+  const ringItems = $$('[data-portfolio]', $('.portfolio-archive')).flatMap((link) =>
+    mockups[link.dataset.portfolio].map((_, index) => ({
+      file: mockupBase(link.dataset.portfolio, index),
+      name: $('h3', link).textContent,
+    })),
+  );
   const N = ringItems.length;
-  ringItems.forEach(([name, color, light], i) => {
+  const ringStep = 360 / N;
+  const ringName = $('.ring-controls__name', ringSection);
+  const ringCount = $('.ring-controls__count', ringSection);
+  const ringAnnouncement = $('.ring-controls__announcement', ringSection);
+  const ringImages = ringItems.map(({ file, name }) => {
     const panel = document.createElement('div');
     panel.className = 'ring__panel';
-    panel.dataset.cursor = 'ver projeto';
-    panel.style.background = `linear-gradient(160deg, ${color}, color-mix(in srgb, ${color} 80%, #2E2E1E))`;
-    panel.style.color = light ? '#E4E0CE' : '#4F4728';
-    panel.innerHTML = `<img src="assets/monograma.png" alt="" style="${light ? 'filter:var(--to-light)' : ''}"><span class="label">${String(i + 1).padStart(2, '0')} — ${name}</span>`;
+    const image = document.createElement('img');
+    image.src = `assets/portfolio/anel/${file}.jpg`;
+    image.alt = '';
+    image.loading = 'lazy';
+    image.decoding = 'async';
+    const label = document.createElement('span');
+    label.className = 'label';
+    label.textContent = name;
+    panel.append(image, label);
     ring.appendChild(panel);
+    return image;
   });
+  if ('IntersectionObserver' in window) {
+    const warmRing = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      ringImages.forEach(image => { image.loading = 'eager'; });
+      warmRing.disconnect();
+    }, { rootMargin: '900px 0px' });
+    warmRing.observe(ringSection);
+  }
+  let ringRadius = 0;
+  const ringTilt = -8;
+  let ringLift = 0;
+  let lastRingAngle;
+  let displayedRingItem = -1;
+  let ringPinTop = 0;
+  const ringScrollRange = () => {
+    const frameHeight = ringFrame.offsetHeight;
+    const leadIn = frameHeight * 0.15;
+    const hold = ringPinTop ? 0 : frameHeight * 0.25;
+    const exitGap = ringPinTop ? frameHeight + ringPinTop + 88 : frameHeight;
+    const bounds = ringSection.getBoundingClientRect();
+    return {
+      start: window.scrollY + bounds.top - ringPinTop + leadIn,
+      distance: Math.max(1, bounds.height - exitGap + ringPinTop - leadIn - hold),
+    };
+  };
+  const updateRing = () => {
+    const { start, distance } = ringScrollRange();
+    const progress = Math.min(1, Math.max(0, (window.scrollY - start) / distance));
+    const position = progress * (N - 1);
+    const angle = -position * ringStep;
+    if (angle === lastRingAngle) return;
+    lastRingAngle = angle;
+    ring.style.transform = `translate3d(0, ${ringLift}px, ${-ringRadius}px) rotateX(${ringTilt}deg) rotateY(${angle}deg)`;
+    const index = Math.round(position);
+    if (index === displayedRingItem) return;
+    displayedRingItem = index;
+    ringName.textContent = ringItems[index].name;
+    ringCount.textContent = `${String(index + 1).padStart(2, '0')} / ${N}`;
+    previousRingButton.setAttribute('aria-disabled', String(index === 0));
+    nextRingButton.setAttribute('aria-disabled', String(index === N - 1));
+  };
   const layoutRing = () => {
-    const pw = Math.min(220, innerWidth * 0.34);
-    const radius = (pw / 2) / Math.tan(Math.PI / N) * 1.12;
+    ringPinTop = parseFloat(getComputedStyle(ringFrame).top) || 0;
+    const pw = Math.min(290, innerWidth * 0.43, (ringStage.clientHeight * 0.88) / 1.3);
+    ringRadius = (pw / 2) / Math.tan(Math.PI / N) * 1.12;
+    // Center the front of the tilted ring within its grid row.
+    ringLift = ringRadius * Math.sin(ringTilt * Math.PI / 180);
     ring.style.setProperty('--pw', pw + 'px');
     $$('.ring__panel', ring).forEach((p, i) => {
-      p.style.transform = `rotateY(${(360 / N) * i}deg) translateZ(${radius}px)`;
+      p.style.transform = `rotateY(${ringStep * i}deg) translateZ(${ringRadius}px)`;
     });
-    gsap.set(ring, { z: -radius, rotationX: -8 });
+    lastRingAngle = undefined;
+    updateRing();
   };
   layoutRing();
-  gsap.to(ring, {
-    rotationY: -360,
-    ease: 'none',
-    scrollTrigger: { trigger: '.ring-section', start: 'top top', end: '+=220%', pin: true, scrub: 1.2 },
+  window.addEventListener('scroll', updateRing, { passive: true });
+  ScrollTrigger.addEventListener('refresh', layoutRing);
+  function stepRing(direction) {
+    const index = displayedRingItem + direction;
+    if (index < 0 || index >= N) return;
+    const { start, distance } = ringScrollRange();
+    const destination = start + distance * index / (N - 1);
+    if (lenis) lenis.scrollTo(destination, { duration: .45 });
+    else window.scrollTo({ top: destination, behavior: 'smooth' });
+    ringAnnouncement.textContent = `${ringItems[index].name}, imagem ${index + 1} de ${N}.`;
+  }
+  $$('[data-ring-step]', ringSection).forEach(button => {
+    button.addEventListener('click', () => stepRing(Number(button.dataset.ringStep)));
   });
+  let ringGesture;
+  ringStage.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    ringGesture = { id: event.pointerId, x: event.clientX, y: event.clientY };
+    ringStage.setPointerCapture(event.pointerId);
+  });
+  ringStage.addEventListener('pointerup', event => {
+    if (ringGesture?.id !== event.pointerId) return;
+    const dx = event.clientX - ringGesture.x;
+    const dy = event.clientY - ringGesture.y;
+    ringGesture = undefined;
+    if (Math.abs(dx) > 30 && Math.abs(dx) > Math.abs(dy)) stepRing(dx < 0 ? 1 : -1);
+  });
+  ringStage.addEventListener('lostpointercapture', () => { ringGesture = undefined; });
   gsap.from('.ring-section__head', {
     y: 60, opacity: 0, duration: 1.2, ease: 'expo.out',
     scrollTrigger: { trigger: '.ring-section', start: 'top 60%' },
@@ -276,16 +438,31 @@
   /* ---------- Transição de cor de fundo entre seções ---------- */
   const setTheme = (bg, fg) => {
     gsap.to(root, { '--bg': bg, '--fg': fg, duration: 0.9, ease: 'power2.out', overwrite: 'auto' });
-    const dark = ['#2E2E1E', '#4F4728', '#586040', '#604D42'].includes(bg.toUpperCase());
+    const dark = ['#2D2E1C', '#504728', '#59603F', '#604C41'].includes(bg.toUpperCase());
     root.classList.toggle('is-dark', dark);
   };
-  $$('[data-bg]').forEach((sec) => {
-    ScrollTrigger.create({
-      trigger: sec,
-      start: 'top 55%',
-      end: 'bottom 55%',
-      onToggle: (self) => self.isActive && setTheme(sec.dataset.bg, sec.dataset.fg),
-    });
+  const themedSections = $$('[data-bg]');
+  let themeStops = [];
+  let activeTheme;
+  const updateTheme = (self) => {
+    const point = self.scroll() + innerHeight * 0.55;
+    const next = themeStops.findLast(stop => stop.top <= point)?.section ?? themedSections[0];
+    if (next === activeTheme) return;
+    activeTheme = next;
+    setTheme(next.dataset.bg, next.dataset.fg);
+  };
+  ScrollTrigger.create({
+    start: 0, end: 'max',
+    onRefresh(self) {
+      const y = self.scroll();
+      themeStops = themedSections.map(section => {
+        const wrapper = section.parentElement;
+        const anchor = wrapper.classList.contains('pin-spacer') ? wrapper : section;
+        return { section, top: anchor.getBoundingClientRect().top + y };
+      });
+      updateTheme(self);
+    },
+    onUpdate: updateTheme,
   });
 
   /* ---------- Header: some ao descer, volta ao subir ---------- */
@@ -318,10 +495,6 @@
       scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true },
     });
   });
-  gsap.to('.hero__sub', {
-    y: -80, ease: 'none',
-    scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true },
-  });
   gsap.to('.hero__bottom', {
     opacity: 0, y: -60, ease: 'none',
     scrollTrigger: { trigger: '.hero', start: '30% top', end: 'bottom top', scrub: true },
@@ -348,8 +521,8 @@
     clipPath: 'inset(0% 0 0 0)', duration: 1.6, ease: 'expo.inOut',
     scrollTrigger: { trigger: '.about__photo', start: 'top 80%' },
   });
-  gsap.fromTo('.about__photo-inner', { yPercent: -8, scale: 1.25 }, {
-    yPercent: 8, scale: 1, ease: 'none',
+  gsap.fromTo('.about__photo-inner', { yPercent: -2.5, scale: 1.06 }, {
+    yPercent: 2.5, scale: 1, ease: 'none',
     scrollTrigger: { trigger: '.about__photo', start: 'top bottom', end: 'bottom top', scrub: true },
   });
   gsap.to('.about__lead .w', {
@@ -403,7 +576,7 @@
 
   /* ---------- 9. Contato ---------- */
   gsap.from('.contact__title .line > span', {
-    yPercent: 110, duration: 1.4, stagger: 0.12, ease: 'expo.out',
+    yPercent: 135, duration: 1.4, stagger: 0.12, ease: 'expo.out',
     scrollTrigger: { trigger: '.contact__title', start: 'top 80%' },
   });
   gsap.from('.contact__actions > *', {
@@ -422,15 +595,78 @@
 
   /* ---------- Refresh ---------- */
   ScrollTrigger.sort();
-  let rw = innerWidth;
-  window.addEventListener('resize', () => {
-    if (innerWidth === rw) return; // ignora barra de endereço no mobile
-    rw = innerWidth;
-    layoutRing();
-  });
   document.fonts?.ready.then(() => ScrollTrigger.refresh());
 
   runLoader();
+
+  function setupPortfolio() {
+    const viewer = $('.portfolio-viewer');
+    if (typeof viewer.showModal !== 'function') return;
+    const title = $('#portfolio-title', viewer);
+    const category = $('.portfolio-viewer__category', viewer);
+    const frame = $('.portfolio-viewer__frame', viewer);
+    const caption = $('figcaption', viewer);
+    const counter = $('.portfolio-viewer__count', viewer);
+    const controls = $('.portfolio-viewer__controls', viewer);
+    let opener;
+    let project;
+    let index;
+
+    function showMockup(step = 0) {
+      const single = opener.hasAttribute('data-portfolio-image');
+      const images = single ? [$('img', opener).alt] : mockups[project];
+      index = (index + step + images.length) % images.length;
+      const file = mockupBase(project, index);
+      const image = document.createElement('img');
+      image.alt = `${title.textContent} — ${images[index]}`;
+      image.decoding = 'async';
+      image.addEventListener('load', () => image.classList.add('is-ready'), { once: true });
+      if (!single) {
+        image.addEventListener('error', () => {
+          image.src = `assets/projetos/${file}.jpeg`;
+        }, { once: true });
+      }
+      image.src = single ? opener.getAttribute('href') : `assets/portfolio/${file}.jpg`;
+      frame.replaceChildren(image);
+      caption.textContent = images[index];
+      counter.textContent = `${index + 1} / ${images.length}`;
+      controls.hidden = images.length === 1;
+    }
+
+    portfolioLinks.forEach((link) => link.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      project = link.dataset.portfolio;
+      const cover = link.hasAttribute('data-portfolio-image') ? 1 : Number(link.getAttribute('href').match(/-(\d+)\.jpeg$/)?.[1]);
+      if (!cover) return;
+      index = cover - 1;
+      opener = link;
+      title.textContent = $('h3', link).textContent;
+      category.textContent = $('[data-portfolio-category]', link).textContent;
+      event.preventDefault();
+      showMockup();
+      viewer.showModal();
+    }));
+    $$('[data-portfolio-step]', viewer).forEach((button) => button.addEventListener('click', () => {
+      showMockup(Number(button.dataset.portfolioStep));
+    }));
+    viewer.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        viewer.close();
+        return;
+      }
+      if (controls.hidden || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) return;
+      event.preventDefault();
+      showMockup(event.key === 'ArrowLeft' ? -1 : 1);
+    });
+    viewer.addEventListener('click', (event) => {
+      if (event.target === viewer) viewer.close();
+    });
+    viewer.addEventListener('close', () => {
+      frame.replaceChildren();
+      opener?.focus({ preventScroll: true });
+    });
+  }
 
   /* =========================================================
      Carrossel com arrastar e física de mola

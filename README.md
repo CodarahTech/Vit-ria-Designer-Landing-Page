@@ -4,7 +4,8 @@ Landing page e portfólio de Vitória, designer gráfica. A página apresenta se
 
 ## O que a página oferece
 
-- Portfólio com rolagem horizontal e uma galeria 3D que gira conforme a página avança.
+- Seis projetos em destaque com rolagem horizontal no desktop, setas no celular e um visualizador de mockups. Outras cinco identidades aparecem no anel 3D e em **Mais trabalhos**.
+- Galeria de posts e documentos, com capas que podem ser ampliadas e links para as publicações originais.
 - Linha do tempo do processo de trabalho, do briefing à entrega, e carrossel de depoimentos com setas e interação por arraste.
 - Layout responsivo, animações ligadas à rolagem e suporte à preferência do sistema por movimento reduzido (`prefers-reduced-motion`).
 
@@ -32,9 +33,10 @@ Abra o arquivo `index.html` no navegador. O projeto dispensa instalação de pac
 | [`main.js`](main.js) | Animações, navegação, galeria 3D e carrossel de depoimentos. |
 | [`assets/`](assets/) | Logo, monograma, favicon e arquivos visuais. |
 | [`assets/identidade-visual/`](assets/identidade-visual/) | Arquivos da marca, incluindo a paleta de cores. |
-| [`assets/projetos/`](assets/projetos/) | Imagens JPEG disponíveis para integrar ao portfólio. |
+| [`assets/projetos/`](assets/projetos/) | JPEGs originais preservados. |
+| [`assets/portfolio/`](assets/portfolio/) | JPEGs otimizados para cartões e visualizador. A subpasta `anel/` contém miniaturas para a galeria 3D. |
 
 ## Antes de publicar
 
-- Em `index.html`, atualize os links de WhatsApp, Instagram e e-mail com os contatos da Vitória. Os endereços atuais são genéricos.
-- Revise os cartões do portfólio em `index.html`. Eles exibem o monograma da marca. Para publicar o portfólio definitivo, atualize os títulos e associe as imagens de `assets/projetos/` aos trabalhos correspondentes.
+- Instagram e WhatsApp estão configurados em `index.html`. Inclua um endereço de e-mail somente se a Vitória fornecer um para divulgação.
+- Confirme quais trabalhos e variações estão aprovados para publicação. Os cartões e as categorias ficam em `index.html`, e as legendas e a ordem dos mockups ficam em `main.js`.
