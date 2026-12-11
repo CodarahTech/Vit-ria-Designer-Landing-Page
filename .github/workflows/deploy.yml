@@ -1,0 +1,87 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build site
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      source-sha: ${{ steps.source.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Record source SHA
+        id: source
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+      - uses: actions/upload-artifact@v7
+        with:
+          name: site
+          path: dist/
+          if-no-files-found: error
+
+  deploy:
+    name: Publish dist to deploy branch
+    needs: build
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: site
+      - name: Force push built site to deploy branch
+        working-directory: site
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          SOURCE_SHA: ${{ needs.build.outputs.source-sha }}
+        run: |
+          current=$(gh api "repos/$GH_REPO/git/ref/heads/main" --jq .object.sha)
+          if [ "$current" != "$SOURCE_SHA" ]; then
+            echo "A newer commit is on main. Skipping this build."
+            exit 0
+          fi
+          test -s index.html
+          git init -b deploy
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git config credential.helper '!gh auth git-credential'
+          git remote add origin "https://github.com/$GH_REPO.git"
+          git add -A
+          published_ref=$(git ls-remote origin refs/heads/deploy)
+          if [ -n "$published_ref" ]; then
+            git fetch --quiet --depth=1 origin refs/heads/deploy:refs/remotes/origin/deploy
+            published_tree=$(git rev-parse 'origin/deploy^{tree}')
+            built_tree=$(git write-tree)
+            if [ "$built_tree" = "$published_tree" ]; then
+              echo "The deploy branch already has this site. Skipping push."
+              exit 0
+            fi
+          fi
+          git commit -m 'chore: publicando build de produção'
+          git push --force origin HEAD:refs/heads/deploy
