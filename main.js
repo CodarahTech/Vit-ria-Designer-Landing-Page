@@ -24,13 +24,31 @@
     'larissa-souza': ['Aplicação em fachada', 'Aplicação em caneca'],
     'lorhanna-lima': ['Papelaria na prancheta', 'Composição da marca sobre retrato'],
     'paula-santos': ['Composição editorial de beleza', 'Marca em papel texturizado'],
-    charme: ['Sacola com padrão gráfico', 'Cartão com a assinatura'],
-    'dany-silva': ['Aplicação em letreiro iluminado', 'Marca sobre superfície texturizada'],
-    'dra-mayara-miranda': ['Aplicação em caneca', 'Apresentação da marca sobre fundo de consultório'],
-    'larissa-silva': ['Marca apresentada em tablet', 'Cartão com a assinatura'],
-    'mariana-espindola': ['Aplicação em ecobag verde', 'Cartão com a marca', 'Aplicação em ecobag roxa'],
   };
-  const portfolioLinks = $$('[data-portfolio], [data-portfolio-image]');
+  const archiveDetails = {
+    'rejane-limeira': [
+      { src: 'assets/mais-trabalhos/rejane-limeira-beleza-ecobag-na-cadeira.jpg', alt: 'Ecobag com o logotipo de Rejane Limeira pendurada em cadeira de madeira' },
+      { src: 'assets/mais-trabalhos/rejane-limeira-beleza-ecobag-na-espreguicadeira.jpg', alt: 'Ecobag com o logotipo de Rejane Limeira sobre uma espreguiçadeira' },
+    ],
+    'paloma-carmo': [
+      { src: 'assets/mais-trabalhos/paloma-carmo-nutricionista-papelaria-verde.jpg', alt: 'Papelaria verde com o monograma de Paloma Carmo' },
+      { src: 'assets/mais-trabalhos/paloma-carmo-nutricionista-logo-relevo.jpg', alt: 'Monograma de Paloma Carmo em relevo sobre papel claro' },
+    ],
+    'maria-bella': [
+      { src: 'assets/mais-trabalhos/maria-bella-moda-feminina-etiquetas.jpg', alt: 'Etiquetas rosa e vermelha da marca Maria Bella' },
+    ],
+    'isa-maria': [
+      { src: 'assets/mais-trabalhos/isa-maria-doceria-caneca-personalizada.jpg', alt: 'Caneca branca com o logotipo rosa da doceria Isa Maria' },
+    ],
+    'grupo-de-espadeiros': [
+      { src: 'assets/mais-trabalhos/grupo-de-espadeiros-sao-joao-2026-estampa-tradicao-nao-e-crime.jpg', alt: 'Detalhe da estampa amarela “Tradição não é crime” na camisa azul' },
+    ],
+  };
+  const coverImage = (link) => ({ src: link.getAttribute('href'), alt: $('img', link).alt });
+  const archiveGalleries = new Map($$('[data-portfolio-archive]').map((link) => [
+    link, [coverImage(link), ...archiveDetails[link.dataset.portfolioArchive]],
+  ]));
+  const portfolioLinks = $$('[data-portfolio], [data-portfolio-archive], [data-portfolio-image]');
   const portfolioCount = $('[data-portfolio-count]');
   portfolioCount.dataset.to = String(portfolioLinks.length);
   portfolioCount.textContent = portfolioCount.dataset.to;
@@ -236,7 +254,7 @@
 
     tl.to(paths, { strokeDashoffset: 0, duration: 1.7, stagger: 0.22 }, 0)
       .to(count, {
-        v: 100, duration: 2.6, ease: 'power3.inOut',
+        v: 200, duration: 2.6, ease: 'power3.inOut',
         onUpdate: () => (countEl.textContent = String(Math.round(count.v)).padStart(3, '0')),
       }, 0)
       .to('.draw--fill', { fill: 'rgba(80,71,40,.25)', duration: .6 }, 1.6)
@@ -317,22 +335,45 @@
   const ringStage = $('.ring-stage', ringFrame);
   const ring = $('.ring', ringStage);
   const [previousRingButton, nextRingButton] = $$('[data-ring-step]', ringSection);
-  const ringItems = $$('[data-portfolio]', $('.portfolio-archive')).flatMap((link) =>
-    mockups[link.dataset.portfolio].map((_, index) => ({
-      file: mockupBase(link.dataset.portfolio, index),
-      name: $('h3', link).textContent,
-    })),
+  const ringProjects = [
+    {
+      name: 'Charme',
+      images: ['assets/portfolio/anel/charme-1.jpg', 'assets/portfolio/anel/charme-2.jpg'],
+    },
+    {
+      name: 'Dany Silva',
+      images: ['assets/portfolio/anel/dany-silva-1.jpg', 'assets/portfolio/anel/dany-silva-2.jpg'],
+    },
+    {
+      name: 'Dra. Mayara Miranda',
+      images: ['assets/portfolio/anel/dra-mayara-miranda-1.jpg', 'assets/portfolio/anel/dra-mayara-miranda-2.jpg'],
+    },
+    {
+      name: 'Larissa Silva',
+      images: ['assets/portfolio/anel/larissa-silva-1.jpg', 'assets/portfolio/anel/larissa-silva-2.jpg'],
+    },
+    {
+      name: 'Mariana Espíndola',
+      images: [
+        'assets/portfolio/anel/mariana-espindola-1.jpg',
+        'assets/portfolio/anel/mariana-espindola-2.jpg',
+        'assets/portfolio/anel/mariana-espindola-3.jpg',
+      ],
+    },
+  ];
+  const ringItems = ringProjects.flatMap(({ name, images }) =>
+    images.map((src) => ({ src, name })),
   );
   const N = ringItems.length;
   const ringStep = 360 / N;
   const ringName = $('.ring-controls__name', ringSection);
   const ringCount = $('.ring-controls__count', ringSection);
   const ringAnnouncement = $('.ring-controls__announcement', ringSection);
-  const ringImages = ringItems.map(({ file, name }) => {
+  const ringImages = ringItems.map(({ src, name }) => {
     const panel = document.createElement('div');
     panel.className = 'ring__panel';
     const image = document.createElement('img');
-    image.src = `assets/portfolio/anel/${file}.jpg`;
+    image.src = src;
     image.alt = '';
     image.loading = 'lazy';
     image.decoding = 'async';
@@ -609,36 +650,41 @@
     const counter = $('.portfolio-viewer__count', viewer);
     const controls = $('.portfolio-viewer__controls', viewer);
     let opener;
-    let project;
+    let images;
     let index;
 
     function showMockup(step = 0) {
-      const single = opener.hasAttribute('data-portfolio-image');
-      const images = single ? [$('img', opener).alt] : mockups[project];
       index = (index + step + images.length) % images.length;
-      const file = mockupBase(project, index);
+      const { src, alt, fallback } = images[index];
       const image = document.createElement('img');
-      image.alt = `${title.textContent} — ${images[index]}`;
+      image.alt = opener.dataset.portfolio ? `${title.textContent} — ${alt}` : alt;
       image.decoding = 'async';
       image.addEventListener('load', () => image.classList.add('is-ready'), { once: true });
-      if (!single) {
-        image.addEventListener('error', () => {
-          image.src = `assets/projetos/${file}.jpeg`;
-        }, { once: true });
+      if (fallback) {
+        image.addEventListener('error', () => { image.src = fallback; }, { once: true });
       }
-      image.src = single ? opener.getAttribute('href') : `assets/portfolio/${file}.jpg`;
+      image.src = src;
       frame.replaceChildren(image);
-      caption.textContent = images[index];
+      caption.textContent = alt;
       counter.textContent = `${index + 1} / ${images.length}`;
       controls.hidden = images.length === 1;
     }
 
     portfolioLinks.forEach((link) => link.addEventListener('click', (event) => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      project = link.dataset.portfolio;
-      const cover = link.hasAttribute('data-portfolio-image') ? 1 : Number(link.getAttribute('href').match(/-(\d+)\.jpeg$/)?.[1]);
-      if (!cover) return;
-      index = cover - 1;
+      const project = link.dataset.portfolio;
+      index = 0;
+      if (project) {
+        const cover = Number(link.getAttribute('href').match(/-(\d+)\.jpeg$/)?.[1]);
+        if (!cover) return;
+        index = cover - 1;
+        images = mockups[project].map((alt, position) => {
+          const file = mockupBase(project, position);
+          return { src: `assets/portfolio/${file}.jpg`, alt, fallback: `assets/projetos/${file}.jpeg` };
+        });
+      } else {
+        images = archiveGalleries.get(link) ?? [coverImage(link)];
+      }
       opener = link;
       title.textContent = $('h3', link).textContent;
       category.textContent = $('[data-portfolio-category]', link).textContent;
@@ -719,6 +765,7 @@
     });
 
     viewport.addEventListener('pointerdown', (e) => {
+      if (!e.isPrimary || e.button !== 0 || (e.pointerType === 'mouse' && e.target.closest('.t-card p, .t-card strong'))) return;
       dragging = true;
       lastX = e.clientX; lastT = performance.now(); v = 0;
       viewport.setPointerCapture(e.pointerId);
@@ -745,6 +792,7 @@
     };
     viewport.addEventListener('pointerup', release);
     viewport.addEventListener('pointercancel', release);
+    viewport.addEventListener('lostpointercapture', release);
 
     $$('.t-btn').forEach((b) => b.addEventListener('click', () => {
       goTo(index + +b.dataset.dir);
