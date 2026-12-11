@@ -1,0 +1,10 @@
+{
+  "extends": ["html-validate:recommended"],
+  "rules": {
+    "void-style": ["error", { "style": "selfclosing" }],
+    "unique-landmark": "warn",
+    "empty-heading": "warn",
+    "aria-label-misuse": "warn",
+    "no-implicit-button-type": "warn"
+  }
+}

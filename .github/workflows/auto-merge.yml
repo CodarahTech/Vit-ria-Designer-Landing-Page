@@ -1,0 +1,82 @@
+name: Auto merge
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+
+permissions:
+  contents: read
+
+jobs:
+  merge:
+    name: Merge PR with passing CI
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.path == '.github/workflows/ci.yml' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      github.event.workflow_run.pull_requests[0].base.ref == 'main' &&
+      github.event.workflow_run.pull_requests[0].number != null
+    permissions:
+      contents: write
+      pull-requests: write
+    concurrency:
+      group: auto-merge-${{ github.event.workflow_run.pull_requests[0].number }}
+      cancel-in-progress: false
+    outputs:
+      merged: ${{ steps.merge.outputs.merged }}
+    steps:
+      - name: Merge the tested PR head
+        id: merge
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.workflow_run.pull_requests[0].number }}
+          TESTED_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          echo "merged=false" >> "$GITHUB_OUTPUT"
+          pr=$(gh api "repos/$GH_REPO/pulls/$PR_NUMBER")
+          if ! jq -e --arg repo "$GH_REPO" --arg sha "$TESTED_SHA" '
+            .state == "open" and .draft == false and .base.ref == "main" and
+            .head.repo.full_name == $repo and .head.sha == $sha
+          ' <<< "$pr" > /dev/null; then
+            echo "PR #$PR_NUMBER is ineligible or its head differs from the tested SHA."
+            exit 0
+          fi
+
+          expected=$(jq -r .changed_files <<< "$pr")
+          files=$(gh api --paginate --slurp "repos/$GH_REPO/pulls/$PR_NUMBER/files?per_page=100")
+          if ! jq -e --argjson expected "$expected" '
+            add | length == $expected
+          ' <<< "$files" > /dev/null; then
+            echo "::notice::The complete PR file list is unavailable. Merge manually."
+            exit 0
+          fi
+          protected_file_changed=$(jq '
+            def protected_path:
+              startswith(".github/") or startswith("scripts/") or
+              . == "package.json" or . == "eslint.config.mjs" or
+              . == ".stylelintrc.json" or . == ".htmlvalidate.json";
+            add | any(.[] | (.filename, (.previous_filename // "")); protected_path)
+          ' <<< "$files")
+          if [ "$protected_file_changed" = "true" ]; then
+            echo "::notice::PR #$PR_NUMBER changes CI, build, or lint files. Merge manually."
+            exit 0
+          fi
+
+          response=$(gh api --method PUT "repos/$GH_REPO/pulls/$PR_NUMBER/merge" \
+            -f sha="$TESTED_SHA" -f merge_method=merge)
+          jq -e '.merged == true' <<< "$response" > /dev/null
+          echo "merged=true" >> "$GITHUB_OUTPUT"
+
+  # A merge made with GITHUB_TOKEN does not trigger workflows on push.
+  deploy:
+    name: Deploy after merge
+    needs: merge
+    if: needs.merge.outputs.merged == 'true'
+    permissions:
+      contents: write
+    uses: ./.github/workflows/deploy.yml
