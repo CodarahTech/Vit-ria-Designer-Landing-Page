@@ -1,4 +1,5 @@
-import { cp, lstat, mkdir, readdir, readFile, rm } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { cp, lstat, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Linter } from 'eslint';
@@ -115,4 +116,16 @@ await mkdir(dist);
 for (const entry of entries) {
   await cp(join(root, entry), join(dist, entry), { recursive: entry === 'assets' });
 }
+// Versiona style.css e main.js pelo conteúdo: o HTML revalida, mas a borda guarda
+// os nomes fixos por um dia e serviria um main.js velho com o HTML novo.
+const version = async (file) =>
+  createHash('sha256').update(await readFile(join(root, file))).digest('hex').slice(0, 10);
+const [cssVersion, jsVersion] = await Promise.all(['style.css', 'main.js'].map(version));
+const versioned = html
+  .replace(/(href=")style\.css(")/g, `$1style.css?v=${cssVersion}$2`)
+  .replace(/(src=")main\.js(")/g, `$1main.js?v=${jsVersion}$2`);
+if (!versioned.includes(`style.css?v=${cssVersion}`) || !versioned.includes(`main.js?v=${jsVersion}`)) {
+  throw new Error('Could not version style.css and main.js in index.html');
+}
+await writeFile(join(dist, 'index.html'), versioned);
 console.log(`Built dist/ with ${entries.join(', ')}.`);
