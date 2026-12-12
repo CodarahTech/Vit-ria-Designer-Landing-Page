@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light" />
+  <meta name="darkreader-lock" />
+  <meta name="theme-color" content="#E4E1CE" />
+  <title>Página não encontrada — VITÓRIA</title>
+  <meta name="description" content="Esta página não existe ou foi movida. Volte ao início ou veja os projetos da Vitória." />
+  <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png" />
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/favicon.svg" />
+  <link rel="stylesheet" href="/style.css" />
+  <style>
+    .not-found {
+      min-height: 100svh;
+      display: grid;
+      place-content: center;
+      gap: 1.5rem;
+      padding: 2rem;
+      text-align: center;
+      background: #E4E1CE;
+      color: #504728;
+    }
+    .not-found__links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem 2rem;
+      justify-content: center;
+    }
+    .not-found__links a {
+      color: inherit;
+      text-underline-offset: 0.3em;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <a href="/" class="header__brand" aria-label="Vitória — voltar ao início">
+      <img class="logo-img" src="/assets/identidade-visual/vitoria-monograma-oficial.png" width="440" height="440" alt="" />
+    </a>
+  </header>
+
+  <main class="not-found">
+    <p class="label">[ erro 404 ]</p>
+    <h1 class="display">Página <em>não encontrada</em></h1>
+    <p>Este endereço não existe ou foi movido.</p>
+    <nav class="not-found__links" aria-label="Próximos passos">
+      <a href="/" class="roll">Voltar ao início</a>
+      <a href="/#projetos" class="roll">Ver projetos</a>
+    </nav>
+  </main>
+</body>
+</html>
