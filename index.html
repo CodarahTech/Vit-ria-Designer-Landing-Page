@@ -6,10 +6,95 @@
   <meta name="color-scheme" content="light" />
   <!-- impede extensões de "modo escuro" (ex.: Dark Reader) de alterar a paleta da marca -->
   <meta name="darkreader-lock" />
+  <meta name="theme-color" content="#E4E1CE" />
   <title>VITÓRIA — Designer Gráfica</title>
   <meta name="description" content="Vitória, designer gráfica. Branding, identidade visual, social media, editorial e embalagens. Identidades que contam histórias." />
+  <link rel="canonical" href="__SITE_URL__/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="VITÓRIA — Designer Gráfica" />
+  <meta property="og:title" content="VITÓRIA — Designer Gráfica" />
+  <meta property="og:description" content="Vitória, designer gráfica. Branding, identidade visual, social media, editorial e embalagens. Identidades que contam histórias." />
+  <meta property="og:url" content="__SITE_URL__/" />
+  <meta property="og:image" content="__SITE_URL__/assets/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Vitória, designer gráfica, ao lado da marca VITÓRIA Designer Gráfica" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="VITÓRIA — Designer Gráfica" />
+  <meta name="twitter:description" content="Vitória, designer gráfica. Branding, identidade visual, social media, editorial e embalagens. Identidades que contam histórias." />
+  <meta name="twitter:image" content="__SITE_URL__/assets/og-image.jpg" />
   <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png" />
   <link rel="icon" type="image/svg+xml" sizes="any" href="assets/favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png" />
+  <link rel="manifest" href="site.webmanifest" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "__SITE_URL__/#website",
+        "url": "__SITE_URL__/",
+        "name": "VITÓRIA — Designer Gráfica",
+        "inLanguage": "pt-BR",
+        "publisher": { "@id": "__SITE_URL__/#servico" }
+      },
+      {
+        "@type": "Person",
+        "@id": "__SITE_URL__/#vitoria",
+        "name": "Vitória",
+        "jobTitle": "Designer Gráfica",
+        "url": "__SITE_URL__/",
+        "image": "__SITE_URL__/assets/instagram/vitoria-retrato.jpg",
+        "sameAs": ["https://www.instagram.com/vitoria.designergf/"],
+        "worksFor": { "@id": "__SITE_URL__/#servico" }
+      },
+      {
+        "@type": "ProfessionalService",
+        "@id": "__SITE_URL__/#servico",
+        "name": "Vitória Design",
+        "url": "__SITE_URL__/",
+        "image": "__SITE_URL__/assets/identidade-visual/vitoria-logo-oficial.png",
+        "telephone": "+55 75 9932-4355",
+        "founder": { "@id": "__SITE_URL__/#vitoria" },
+        "areaServed": { "@type": "Country", "name": "Brasil" },
+        "sameAs": ["https://www.instagram.com/vitoria.designergf/"],
+        "knowsAbout": ["Identidade visual", "Design de posts", "Documentos editáveis"],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Serviços",
+          "itemListElement": [
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Identidade visual",
+                "description": "Para marcas que estão começando ou querem aprimorar sua comunicação. Criamos uma identidade alinhada ao seu posicionamento."
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Design de posts",
+                "description": "Para marcas que já têm identidade visual. Você envia o conteúdo e as referências, e criamos as peças para as suas redes sociais."
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Documentos editáveis",
+                "description": "Propostas comerciais, mídia kits, portfólios e outros PDFs. Criamos o layout a partir do seu conteúdo e entregamos o arquivo editável no Canva."
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />

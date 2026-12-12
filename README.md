@@ -22,7 +22,15 @@ git clone https://github.com/CodarahTech/Vit-ria-Designer-Landing-Page.git
 cd Vit-ria-Designer-Landing-Page
 ```
 
-Abra o arquivo `index.html` no navegador. O projeto dispensa instalação de pacotes e etapa de build. Para carregar as fontes e todos os efeitos, use uma conexão com a internet. Quando GSAP ou ScrollTrigger não está disponível, a página usa rolagem nativa e mantém a navegação do carrossel pelas setas.
+Instale as dependências, gere o site e sirva a pasta `dist/` para conferir a versão publicada:
+
+```bash
+npm ci
+npm run build
+python -m http.server 8000 --directory dist
+```
+
+Abra o endereço local mostrado pelo servidor. O build gera `index.html` com as URLs de canonical e Open Graph, além de `robots.txt` e `sitemap.xml`; abrir o HTML-fonte diretamente não reproduz a versão publicada. Para carregar as fontes e todos os efeitos, use uma conexão com a internet. Quando GSAP ou ScrollTrigger não está disponível, a página usa rolagem nativa e mantém a navegação do carrossel pelas setas.
 
 ## Estrutura do projeto
 
