@@ -147,7 +147,7 @@ const jsonLd = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?
 if (jsonLd.length !== 1) throw new Error(`Expected one JSON-LD block, found ${jsonLd.length}`);
 const graph = JSON.parse(jsonLd[0][1])['@graph'];
 const types = graph.map((node) => node['@type']);
-for (const type of ['WebSite', 'Person', 'ProfessionalService']) {
+for (const type of ['WebSite', 'Person', 'Service']) {
   if (!types.includes(type)) throw new Error(`JSON-LD without ${type}`);
 }
 if (JSON.stringify(graph).match(/"address"|LocalBusiness|addressLocality/)) {
