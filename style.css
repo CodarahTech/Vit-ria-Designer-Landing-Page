@@ -199,6 +199,7 @@ section { position: relative; padding: clamp(5rem, 12vw, 10rem) var(--pad); }
 }
 .hero__top { display: flex; justify-content: flex-end; opacity: .75; margin-bottom: auto; }
 .hero__title { display: flex; justify-content: center; margin-top: 2rem; }
+.hero__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .hero__wordmark { display: block; width: min(100%, 76vw, 74rem); height: auto; overflow: visible; }
 .hero__logo-slice { overflow: hidden; }
 .hero__bottom { display: flex; justify-content: space-between; align-items: flex-end; margin-top: auto; padding-top: 3rem; gap: 2rem; }
