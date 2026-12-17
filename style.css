@@ -527,7 +527,12 @@ html:has(.portfolio-viewer[open]) { overflow: hidden; }
 .footer__spin img { width: 100%; filter: var(--to-light); animation: spin 9s linear infinite; }
 @keyframes spin { to { transform: rotateY(360deg); } }
 .footer__logo { width: min(640px, 86vw); filter: var(--to-light); }
-.footer__bottom { width: 100%; display: flex; justify-content: space-between; opacity: .7; font-size: .62rem; }
+.footer__bottom { width: 100%; display: flex; align-items: center; justify-content: space-between; font-size: .62rem; }
+.footer__bottom > :not(.footer__credit) { opacity: .7; }
+.footer__credit { display: inline-flex; align-items: center; gap: .35rem; font-size: .75rem; letter-spacing: normal; text-transform: none; }
+.footer__credit img { color-scheme: light; }
+.is-dark .footer__credit img { filter: var(--to-light); }
+.footer__credit:hover, .footer__credit:focus-visible { text-decoration: underline; }
 
 /* ---------- estados iniciais dos reveals (só com JS de motion) ---------- */
 .motion .reveal-up { opacity: 0; transform: translateY(40px); }
